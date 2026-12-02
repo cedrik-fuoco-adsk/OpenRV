@@ -54,10 +54,10 @@ SET(RV_DEPS_DOCTEST_DOWNLOAD_HASH
 
 # expat https://github.com/libexpat/libexpat
 SET(RV_DEPS_EXPAT_VERSION
-    "2.6.3"
+    "2.8.5"
 )
 SET(RV_DEPS_EXPAT_DOWNLOAD_HASH
-    "985086e206a01e652ca460eb069e4780"
+    "a47aaec4e50d754623e441f3a7421546"
 )
 
 # ffmpeg https://github.com/FFmpeg/FFmpeg

@@ -13,7 +13,7 @@ RV_SHOW_STANDARD_DEPS_VARIABLES()
 
 STRING(REPLACE "." "_" _version_underscored ${_version})
 SET(_download_url
-    "https://github.com/libexpat/libexpat/archive/refs/tags/R_${_version_underscored}.tar.gz"
+    "https://github.com/libexpat/libexpat/releases/download/R_${_version_underscored}/expat-${_version}.tar.gz"
 )
 
 SET(_download_hash
@@ -25,11 +25,6 @@ SET(_libexpat_lib_version
 )
 
 RV_MAKE_STANDARD_LIB_NAME("libexpat" "" "SHARED" "d")
-
-# Remove the -S argument from _configure_options, and adjust the path for Expat.
-LIST(REMOVE_ITEM _configure_options "-S ${_source_dir}")
-# Expat source is under expat folder and not directly under repository root.
-LIST(APPEND _configure_options "-S ${_source_dir}/expat")
 
 LIST(APPEND _configure_options "-DEXPAT_BUILD_DOCS=OFF")
 LIST(APPEND _configure_options "-DEXPAT_BUILD_EXAMPLES=OFF")
