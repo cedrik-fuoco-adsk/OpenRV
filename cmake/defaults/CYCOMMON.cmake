@@ -237,10 +237,10 @@ SET(RV_DEPS_OPENJPEG_DOWNLOAD_HASH
 
 # openjph https://github.com/aous72/OpenJPH
 SET(RV_DEPS_OPENJPH_VERSION
-    "0.23.1"
+    "0.26.3"
 )
 SET(RV_DEPS_OPENJPH_DOWNLOAD_HASH
-    "7359c6516616ff2a0440c90b784c1302"
+    "d5784d1cb8076d451bf3b2d18d5639db"
 )
 
 # otio https://github.com/AcademySoftwareFoundation/OpenTimelineIO
