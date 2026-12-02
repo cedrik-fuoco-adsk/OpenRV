@@ -7,7 +7,7 @@
 RV_CREATE_STANDARD_DEPS_VARIABLES("RV_DEPS_SPDLOG" "${RV_DEPS_SPDLOG_VERSION}" "" "")
 
 SET(_download_url
-    "https://github.com/gabime/spdlog/archive/refs/tags/v${_version}.zip"
+    "https://github.com/gabime/spdlog/archive/refs/tags/v${_version}.tar.gz"
 )
 
 SET(_download_hash
@@ -28,11 +28,15 @@ SET(_spdlog_lib
     ${_lib_dir}/${_spdlog_lib_name}
 )
 
+IF(RV_TARGET_WINDOWS)
+  LIST(APPEND _configure_options "-DCMAKE_CXX_FLAGS=/utf-8")
+ENDIF()
+
 LIST(APPEND _configure_options "-DSPDLOG_BUILD_EXAMPLE=OFF")
 
 EXTERNALPROJECT_ADD(
   ${_target}
-  DOWNLOAD_NAME ${_target}_${_version}.zip
+  DOWNLOAD_NAME ${_target}_${_version}.tar.gz
   DOWNLOAD_DIR ${RV_DEPS_DOWNLOAD_DIR}
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE
   SOURCE_DIR ${RV_DEPS_BASE_DIR}/${_target}/src
@@ -65,5 +69,12 @@ RV_ADD_IMPORTED_LIBRARY(
   ${_target}
   ADD_TO_DEPS_LIST
 )
+
+IF(RV_TARGET_WINDOWS)
+  SET_TARGET_PROPERTIES(
+    spdlog::spdlog
+    PROPERTIES INTERFACE_COMPILE_OPTIONS "/utf-8"
+  )
+ENDIF()
 
 RV_STAGE_DEPENDENCY_LIBS(TARGET ${_target} OUTPUTS ${RV_STAGE_LIB_DIR}/${_spdlog_lib_name})
