@@ -131,8 +131,7 @@ IF(RV_DEPS_OPENEXR_FOUND)
   INCLUDE(libdeflate)
 ENDIF()
 INCLUDE(ocio)
-# src/pub: freetype: src/pub will be removed eventually, this path will needed to change.
-ADD_SUBDIRECTORY(../../src/pub/freetype src/pub/freetype) # required by oiio
+INCLUDE(freetype) # required by FTGL
 INCLUDE(oiio) # depends on openexr and most image formats above and ocio (actually, there's inter-dependency between ocio and oiio)
 IF(RV_TARGET_WINDOWS)
   INCLUDE(pcre2)
@@ -166,6 +165,7 @@ ENDIF()
 MESSAGE(STATUS "Using Boost:         ${RV_DEPS_BOOST_VERSION}")
 MESSAGE(STATUS "Using Dav1d:         ${RV_DEPS_DAV1D_VERSION}")
 MESSAGE(STATUS "Using FFMPEG:        ${RV_DEPS_FFMPEG_VERSION}")
+MESSAGE(STATUS "Using FreeType:      ${RV_DEPS_FREETYPE_VERSION}")
 IF(RV_TARGET_WINDOWS)
   MESSAGE(STATUS "Using atomic_ops:    ${RV_DEPS_ATOMIC_OPS_VERSION}")
 ENDIF()

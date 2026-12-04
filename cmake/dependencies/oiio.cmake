@@ -211,27 +211,6 @@ IF(_oiio_brew_prefix
   LIST(APPEND _configure_options "-Dlibjpeg-turbo_DIR=${RV_DEPS_JPEGTURBO_ROOT_DIR}/lib/cmake/libjpeg-turbo")
 ENDIF()
 
-IF(RV_TARGET_LINUX)
-  MESSAGE(STATUS "Building OpenImageIO using system's freetype library.")
-  SET(_depends_freetype
-      ""
-  )
-ELSE()
-  SET(_depends_freetype
-      freetype
-  )
-  RV_RESOLVE_IMPORTED_LINKER_FILE(freetype _freetype_library)
-  RV_RESOLVE_IMPORTED_INCLUDE_DIR(freetype _freetype_include_dir)
-  IF(_freetype_library)
-    LIST(APPEND _configure_options "-DFREETYPE_LIBRARY=${_freetype_library}")
-  ENDIF()
-  IF(_freetype_include_dir)
-    LIST(APPEND _configure_options "-DFREETYPE_INCLUDE_DIR=${_freetype_include_dir}")
-  ENDIF()
-  MESSAGE(DEBUG "OIIO: _freetype_library='${_freetype_library}'")
-  MESSAGE(DEBUG "OIIO: _freetype_include_dir='${_freetype_include_dir}'")
-ENDIF()
-
 # LibRaw_ROOT alone is insufficient when vcpkg puts the import library in lib/manual-link/. OIIO's FindLibRaw.cmake uses LIBRAW_LIBDIR_HINT and
 # LIBRAW_INCLUDEDIR_HINT as find_library/find_path HINTS. Pass the directory containing the library file and the include parent directory.
 LIST(APPEND _configure_options "-DLibRaw_ROOT=${RV_DEPS_RAW_ROOT_DIR}")
@@ -290,8 +269,7 @@ IF(NOT RV_TARGET_WINDOWS)
     SOURCE_DIR ${_source_dir}
     BINARY_DIR ${_build_dir}
     INSTALL_DIR ${_install_dir}
-    DEPENDS ${_depends_freetype}
-            libjpeg-turbo::jpeg
+    DEPENDS libjpeg-turbo::jpeg
             TIFF::TIFF
             OpenEXR::OpenEXR
             OpenJpeg::OpenJpeg
@@ -346,8 +324,7 @@ ELSE()
     SOURCE_DIR ${_source_dir}
     BINARY_DIR ${_build_dir}
     INSTALL_DIR ${_install_dir}
-    DEPENDS ${_depends_freetype}
-            libjpeg-turbo::jpeg
+    DEPENDS libjpeg-turbo::jpeg
             TIFF::TIFF
             OpenEXR::OpenEXR
             OpenJpeg::OpenJpeg

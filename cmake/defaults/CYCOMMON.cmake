@@ -144,6 +144,16 @@ ELSE()
   MESSAGE(FATAL_ERROR "FFMPEG_8, RV_FFMPEG_7, or RV_FFMPEG_6 must be defined to select the FFMPEG version to use")
 ENDIF()
 
+# freetype https://freetype.org. Linux uses the system FreeType that Qt links against, so it has no pinned version.
+IF(NOT RV_TARGET_LINUX)
+  SET(RV_DEPS_FREETYPE_VERSION
+      "2.15.0"
+  )
+  SET(RV_DEPS_FREETYPE_DOWNLOAD_HASH
+      "65d0c613b22d21bb909425c908627689"
+  )
+ENDIF()
+
 # gc https://github.com/ivmai/bdwgc
 SET(RV_DEPS_GC_VERSION
     "8.2.2"
