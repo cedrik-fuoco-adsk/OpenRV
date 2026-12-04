@@ -319,6 +319,7 @@ SET(_versions_list
     "OpenColorIO:${RV_DEPS_OCIO_VERSION}"
     "FFmpeg:${RV_DEPS_FFMPEG_VERSION}"
     "freetype:${RV_DEPS_FREETYPE_VERSION}"
+    "ftgl:${RV_DEPS_FTGL_VERSION}"
     "OpenSSL:${RV_DEPS_OPENSSL_VERSION}"
     "GLEW:${RV_DEPS_GLEW_VERSION_LIB}"
     "spdlog:${RV_DEPS_SPDLOG_VERSION}"

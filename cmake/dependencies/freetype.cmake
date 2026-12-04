@@ -98,6 +98,3 @@ ELSE()
     ENDIF()
   ENDIF()
 ENDIF()
-
-# src/pub/FTGL links the plain "freetype" target name.
-ADD_LIBRARY(freetype ALIAS Freetype::Freetype)

@@ -154,6 +154,14 @@ IF(NOT RV_TARGET_LINUX)
   )
 ENDIF()
 
+# ftgl https://github.com/frankheckenbach/ftgl
+SET(RV_DEPS_FTGL_VERSION
+    "2.4.0"
+)
+SET(RV_DEPS_FTGL_DOWNLOAD_HASH
+    "fba1e1c548ebe3ab362495e96a7a0670"
+)
+
 # gc https://github.com/ivmai/bdwgc
 SET(RV_DEPS_GC_VERSION
     "8.2.2"

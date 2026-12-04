@@ -86,6 +86,7 @@ def get_dependencies_info(versions, app_name, platform=""):
         ("Expat", get_version("expat"), "MIT License"),
         ("FFmpeg", get_version("FFmpeg"), "LGPL v2.1+"),
         ("FreeType", get_version("freetype"), "FreeType License (FTL)"),
+        ("FTGL", get_version("ftgl"), "MIT License"),
         ("GLEW", get_version("GLEW"), "Modified BSD / MIT"),
         ("libjpeg-turbo", get_version("jpegturbo"), "BSD-style"),
         ("libpng", get_version("png"), "libpng License"),
