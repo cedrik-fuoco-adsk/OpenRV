@@ -57,7 +57,7 @@ ELSEIF(RV_TARGET_WINDOWS)
   )
   TARGET_LINK_LIBRARIES(
     ${_target}
-    PUBLIC win_pthreads win_posix
+    PUBLIC pthreads4w::pthreads4w win_posix
   )
 ENDIF()
 

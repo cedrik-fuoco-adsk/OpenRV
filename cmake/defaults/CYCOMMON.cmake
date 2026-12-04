@@ -264,6 +264,14 @@ SET(RV_DEPS_PNG_DOWNLOAD_HASH
     "933118ac208387d0727e3d5e36558022"
 )
 
+# pthreads4w https://sourceforge.net/projects/pthreads4w (Windows only)
+SET(RV_DEPS_PTHREADS4W_VERSION
+    "3.0.0"
+)
+SET(RV_DEPS_PTHREADS4W_DOWNLOAD_HASH
+    "f3bf81bb395840b3446197bcf4ecd653"
+)
+
 # raw https://github.com/LibRaw/LibRaw Please check the libraw_version.h file for your version number to get the LIBRAW_SHLIB_CURRENT value
 # https://github.com/LibRaw/LibRaw/blob/0.21-stable/libraw/libraw_version.h
 SET(RV_DEPS_RAW_VERSION

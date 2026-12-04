@@ -57,7 +57,7 @@ IF(RV_TARGET_LINUX)
 ELSEIF(RV_TARGET_WINDOWS)
   TARGET_LINK_LIBRARIES(
     ${_target}
-    PRIVATE win_pthreads win_posix
+    PRIVATE pthreads4w::pthreads4w win_posix
   )
 ENDIF()
 

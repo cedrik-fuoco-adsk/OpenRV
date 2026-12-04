@@ -45,7 +45,7 @@ ENDIF()
 IF(RV_TARGET_WINDOWS)
   TARGET_LINK_LIBRARIES(
     ${_target}
-    PUBLIC nedmalloc win_pthreads
+    PUBLIC nedmalloc pthreads4w::pthreads4w
   )
 ENDIF()
 

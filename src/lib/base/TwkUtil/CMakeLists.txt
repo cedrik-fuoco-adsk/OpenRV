@@ -102,7 +102,7 @@ IF(RV_TARGET_LINUX)
 ELSEIF(RV_TARGET_WINDOWS)
   TARGET_LINK_LIBRARIES(
     ${_target}
-    PUBLIC win_pthreads win_posix
+    PUBLIC pthreads4w::pthreads4w win_posix
   )
 ENDIF()
 
@@ -116,7 +116,7 @@ ENDIF()
 IF(RV_TARGET_WINDOWS)
   TARGET_LINK_LIBRARIES(
     ${_target}
-    PRIVATE nedmalloc win_posix win_pthreads TwkQtCoreUtil
+    PRIVATE nedmalloc win_posix pthreads4w::pthreads4w TwkQtCoreUtil
     PUBLIC pcre2-8 pcre2-posix
   )
 ENDIF()

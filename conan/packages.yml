@@ -155,3 +155,11 @@ deps:
       "pcre2/*:support_jit": "False"
       "pcre2/*:build_pcre2_16": "False"
       "pcre2/*:build_pcre2_32": "False"
+
+  - name: pthreads4w
+    version: "3.0.0"
+    channel: common
+    cci_folder: all
+    windows_only: true
+    options:
+      "pthreads4w/*:shared": "True"

@@ -44,7 +44,7 @@ IF(RV_TARGET_WINDOWS)
   )
   TARGET_LINK_LIBRARIES(
     ${_target}
-    PUBLIC win_posix win_pthreads
+    PUBLIC win_posix pthreads4w::pthreads4w
   )
 ENDIF()
 

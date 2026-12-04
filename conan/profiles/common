@@ -32,3 +32,4 @@ libraw/*: libraw/0.21.2@openrv/common
 openjph/*: openjph/0.27.0@openrv/common
 openssl/*: openssl/3.6.2@openrv/vfx2025
 pcre2/*: pcre2/10.44@openrv/common
+pthreads4w/*: pthreads4w/3.0.0@openrv/common

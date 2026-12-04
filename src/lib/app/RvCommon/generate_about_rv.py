@@ -44,6 +44,7 @@ def get_dependencies_info(versions, app_name, platform=""):
     pyside_license = "Qt Commercial" if is_commercial_rv else "LGPL v3"
 
     is_macos = "darwin" in platform.lower() or "macos" in platform.lower()
+    is_windows = "windows" in platform.lower()
 
     vfx_deps = [
         ("Boost", get_version("Boost"), "Boost Software License"),
@@ -101,6 +102,10 @@ def get_dependencies_info(versions, app_name, platform=""):
         ("yaml-cpp", get_version("yaml-cpp"), "MIT License"),
         ("zlib", get_version("zlib"), "zlib License"),
     ]
+
+    if is_windows:
+        other_deps.append(("pthreads4w", get_version("pthreads4w"), "Apache 2.0"))
+        other_deps.sort(key=lambda dep: dep[0].lower())
 
     return vfx_deps, other_deps, rv_specific_deps
 
