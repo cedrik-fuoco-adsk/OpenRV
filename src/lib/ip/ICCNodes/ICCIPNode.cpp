@@ -18,11 +18,6 @@
 #include <lcms2.h>
 #include <boost/functional/hash.hpp>
 
-extern "C"
-{
-#include <lcms2_internal.h>
-}
-
 namespace IPCore
 {
     using namespace std;
@@ -34,6 +29,11 @@ namespace IPCore
 
         static bool initialized = false;
         static int useOldGLLUTInterp = -1;
+
+        // An ICC s15Fixed16Number stores the value times 2^16.
+        constexpr double kFixed16One = 65536.0;
+
+        double fixed16ToDouble(cmsS15Fixed16Number value) { return static_cast<double>(value) / kFixed16One; }
 
         struct RawParaTag
         {
@@ -108,7 +108,7 @@ namespace IPCore
 
             for (size_t i = 0; i < ncoeffs; i++)
             {
-                double frac = _cms15Fixed16toDouble((&tag->coefficient0)[i]);
+                double frac = fixed16ToDouble((&tag->coefficient0)[i]);
                 if (i == 0)
                     para.gamma = frac;
                 else
@@ -126,9 +126,9 @@ namespace IPCore
 
             RawXYZTag* tag = reinterpret_cast<RawXYZTag*>(rawTagData);
 
-            double x = _cms15Fixed16toDouble(tag->x);
-            double y = _cms15Fixed16toDouble(tag->y);
-            double z = _cms15Fixed16toDouble(tag->z);
+            double x = fixed16ToDouble(tag->x);
+            double y = fixed16ToDouble(tag->y);
+            double z = fixed16ToDouble(tag->z);
 
             return IPNode::Vec3(x, y, z);
         }
@@ -261,14 +261,16 @@ namespace IPCore
             //  profile on the GPU
             //
 
-            const _cmsICCPROFILE* iccProfile = (_cmsICCPROFILE*)state.profile;
-
             for (cmsInt32Number i = 0, s = cmsGetTagCount(state.profile); i < s; i++)
             {
                 cmsTagSignature sig = cmsGetTagSignature(state.profile, i);
                 string sigName = packedFourCCAsString(sig);
 
-                const size_t tagSize = iccProfile->TagSizes[i];
+                // A null buffer makes cmsReadRawTag return the tag size.
+                const size_t tagSize = cmsReadRawTag(state.profile, sig, nullptr, 0);
+                if (tagSize == 0)
+                    continue;
+
                 vector<char> buffer(tagSize);
                 char* rawTagData = &buffer.front();
                 const size_t nread = cmsReadRawTag(state.profile, sig, rawTagData, tagSize);

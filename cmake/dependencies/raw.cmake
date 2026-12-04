@@ -17,13 +17,6 @@ IF(RV_TARGET_LINUX)
   )
 ENDIF()
 
-# Force build from source: pre-built libraw packages may link against a shared lcms2 DLL that isn't bundled.  Building from source uses OpenRV's own LCMS
-# (lcms.dll). We need to remove lcms from pub-sub and use lcms2 in RV.
-SET(RV_DEPS_RAW_FORCE_BUILD
-    ON
-    CACHE BOOL "libraw must be built from source (requires OpenRV's own LCMS build)"
-)
-
 # LibRaw uses autotools (not CMake), so no CONFIG files. Fall back to pkg-config. List both targets naming because vcpkg creates libraw::raw and Conan creates
 # libraw::libraw. DEPS_LIST_TARGETS works regardless of which package manager provides it.
 RV_FIND_DEPENDENCY(

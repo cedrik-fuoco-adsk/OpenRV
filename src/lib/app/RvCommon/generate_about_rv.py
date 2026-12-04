@@ -91,6 +91,7 @@ def get_dependencies_info(versions, app_name, platform=""):
         ("LibRaw", get_version("raw"), "LGPL v2.1 / CDDL"),
         ("libtiff", get_version("tiff"), "libtiff License"),
         ("libwebp", get_version("webp"), "BSD 3-Clause"),
+        ("Little CMS", get_version("lcms2"), "MIT License"),
         ("nanobind", get_version("nanobind"), "BSD 3-Clause"),
         ("nlohmann/json", get_version("nlohmann_json"), "MIT License"),
         ("OpenJPEG", get_version("openjpeg"), "BSD 2-Clause"),

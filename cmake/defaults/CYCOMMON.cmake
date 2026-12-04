@@ -211,6 +211,14 @@ SET(RV_DEPS_JPEGTURBO_VERSION_LIB
     "62.3.0"
 )
 
+# lcms2 https://github.com/mm2/Little-CMS
+SET(RV_DEPS_LCMS2_VERSION
+    "2.19.1"
+)
+SET(RV_DEPS_LCMS2_DOWNLOAD_HASH
+    "541978f73749499e9e0277bfe5a3c868"
+)
+
 # nlohmann_json https://github.com/nlohmann/json
 SET(RV_DEPS_NLOHMANN_JSON_VERSION
     "3.12.0"

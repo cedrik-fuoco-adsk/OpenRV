@@ -112,6 +112,16 @@ deps:
     options:
       "openjpeg/*:shared": "True"
 
+  - name: lcms
+    # Pinned so Conan's libraw (with_lcms defaults to True) and OpenRV share
+    # one shared lcms2. CMake names are mapped to lcms2::lcms2 in
+    # openrvcore-conanfile.py.
+    version: "2.19.1"
+    channel: common
+    cci_folder: all
+    options:
+      "lcms/*:shared": "True"
+
   - name: libraw
     # 0.21.1 rotated; 0.21.2 is a patch bump within 0.21.x.
     # 0.21.5b has a beta suffix, avoided.

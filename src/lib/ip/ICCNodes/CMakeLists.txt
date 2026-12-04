@@ -30,7 +30,7 @@ TARGET_INCLUDE_DIRECTORIES(
 TARGET_LINK_LIBRARIES(
   ${_target}
   PUBLIC Boost::thread IPCore
-  PRIVATE TwkUtil TwkFB TwkMath lcms
+  PRIVATE TwkUtil TwkFB TwkMath lcms2::lcms2
 )
 
 IF(RV_TARGET_WINDOWS)

@@ -101,6 +101,10 @@ class OpenRVBase:
         # OIIO 3.x links openjph via $<TARGET_NAME_IF_EXISTS:openjph> which
         # requires a non-namespaced target. CMakeDeps defaults to openjph::openjph.
         deps.set_property("openjph", "cmake_target_name", "openjph")
+        # Match upstream lcms2's CMake package (lcms2-config.cmake, lcms2::lcms2).
+        # CMakeDeps defaults to lcms-config.cmake and lcms::lcms.
+        deps.set_property("lcms", "cmake_file_name", "lcms2")
+        deps.set_property("lcms", "cmake_target_name", "lcms2::lcms2")
         deps.generate()
 
         # Generate pkg-config .pc files so that ExternalProject builds (FFmpeg)

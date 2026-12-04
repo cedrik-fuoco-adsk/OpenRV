@@ -57,12 +57,14 @@ ELSE()
   LIST(APPEND _configure_options "--prefix=${_install_dir}")
   LIST(APPEND _configure_options "--enable-lcms")
 
-  GET_TARGET_PROPERTY(_lcms_include_dir lcms INTERFACE_INCLUDE_DIRECTORIES)
+  RV_RESOLVE_IMPORTED_LINKER_FILE(lcms2::lcms2 _lcms2_library)
+  RV_RESOLVE_IMPORTED_INCLUDE_DIR(lcms2::lcms2 _lcms2_include_dir)
+  GET_FILENAME_COMPONENT(_lcms2_lib_dir "${_lcms2_library}" DIRECTORY)
   SET(_lcms2_flags
-      "-I${_lcms_include_dir}"
+      "-I${_lcms2_include_dir}"
   )
   SET(_lcms2_libs
-      "-L${RV_STAGE_LIB_DIR} -llcms"
+      "-L${_lcms2_lib_dir} -llcms2"
   )
 
   SET(_configure_command
@@ -78,7 +80,7 @@ ELSE()
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
     SOURCE_DIR ${_source_dir}
     INSTALL_DIR ${_install_dir}
-    DEPENDS ZLIB::ZLIB lcms
+    DEPENDS ZLIB::ZLIB lcms2::lcms2
     CONFIGURE_COMMAND aclocal
     COMMAND autoreconf --install
     COMMAND ${_configure_command} ${_configure_options}

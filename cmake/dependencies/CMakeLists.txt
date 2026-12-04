@@ -120,8 +120,7 @@ INCLUDE(doctest)
 INCLUDE(jpegturbo) # jpegturbo huge advantage over jpeg is that it does come with CMake support!
 INCLUDE(png)
 INCLUDE(tiff) # depends on jpeg, jpegturbo
-# src/pub: lmcs: src/pub will be removed eventually, this path will needed to change.
-ADD_SUBDIRECTORY(../../src/pub/lcms src/pub/lcms) # required by raw
+INCLUDE(lcms2) # required by raw
 INCLUDE(raw) # depends on jpeg, zlib
 INCLUDE(openjpeg) # depends on zlib, tiff, png
 INCLUDE(openjph)
@@ -182,6 +181,7 @@ IF(RV_TARGET_LINUX
 ENDIF()
 MESSAGE(STATUS "Using Imath:         ${RV_DEPS_IMATH_VERSION}")
 MESSAGE(STATUS "Using JpegTurbo:     ${RV_DEPS_JPEGTURBO_VERSION}")
+MESSAGE(STATUS "Using lcms2:         ${RV_DEPS_LCMS2_VERSION}")
 MESSAGE(STATUS "Using OpenEXR:       ${RV_DEPS_OPENEXR_VERSION}")
 MESSAGE(STATUS "Using OpenColorIO    ${RV_DEPS_OCIO_VERSION}")
 MESSAGE(STATUS "Using OpenImageIO    ${RV_DEPS_OIIO_VERSION}")

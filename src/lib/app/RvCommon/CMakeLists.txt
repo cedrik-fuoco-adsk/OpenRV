@@ -325,6 +325,7 @@ SET(_versions_list
     "zlib:${RV_DEPS_ZLIB_VERSION}"
     "dav1d:${RV_DEPS_DAV1D_VERSION}"
     "jpegturbo:${RV_DEPS_JPEGTURBO_VERSION}"
+    "lcms2:${RV_DEPS_LCMS2_VERSION}"
     "png:${RV_DEPS_PNG_VERSION}"
     "tiff:${RV_DEPS_TIFF_VERSION}"
     "webp:${RV_DEPS_WEBP_VERSION}"
@@ -537,7 +538,7 @@ ENDIF()
 IF(RV_TARGET_WINDOWS)
   TARGET_LINK_LIBRARIES(
     ${_target}
-    PRIVATE lcms
+    PRIVATE lcms2::lcms2
   )
 ENDIF()
 
