@@ -96,6 +96,10 @@ runs:
     - name: Install Homebrew dependencies
       # icu4c is needed for Qt UIC executable / AUTOUIC.
       # Might be to find another way to install icu4c if the icu4c recipe disappear.
+      # Homebrew no longer builds bottles for Intel, so keep the formulae already on the image instead of upgrading them from source.
+      env:
+        HOMEBREW_NO_AUTO_UPDATE: '1'
+        HOMEBREW_NO_INSTALL_UPGRADE: '1'
       run: |
         retry_count=0
         max_retries=5
@@ -103,7 +107,7 @@ runs:
         until [ $retry_count -ge $max_retries ]; do
           echo "Attempt $((retry_count + 1)) of $max_retries"
 
-          if brew install --formula ninja readline sqlite3 xz zlib tcl-tk@8 python-tk autoconf automake libtool python yasm clang-format black meson nasm pkg-config glew ccache && \
+          if brew install --formula ninja readline sqlite3 xz zlib tcl-tk@8 autoconf automake libtool python yasm meson nasm pkg-config && \
              brew install --formula icu4c; then
             echo "Homebrew dependencies installed successfully"
             break
@@ -155,7 +159,7 @@ runs:
     #     max-size: 2G
     #     verbose: 2
 
-    # ccache from Homebrew is used for this run only (not stored in Actions cache).
+    # ccache is not installed: without a persisted cache it does not speed up a clean build.
     # Let's revisit this if we can reduce the size of the cache (potentially dropping x86_64 for Mac)
     # or by moving some dependencies from the cache to Conan or another dependency manager.
 
