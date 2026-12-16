@@ -12,7 +12,7 @@ from functools import partial
 from typing import NamedTuple
 
 from PySide6 import QtCore, QtGui
-from rv import commands, extra_commands
+from rv import commands, extra_commands, runtime
 
 import annotate_beta_constants as constants
 import annotate_beta_history as history
@@ -930,6 +930,7 @@ class AnnotateDrawEngine:
         try:
             width, height = commands.viewSize()
             left, right, top, bottom = commands.margins()
+            bottom = max(bottom, AnnotateDrawEngine._timeline_overlay_height())
             view_corners = [
                 (left, bottom),
                 (width - right, bottom),
@@ -940,6 +941,18 @@ class AnnotateDrawEngine:
             return max(corner[0] for corner in corners), min(corner[1] for corner in corners)
         except Exception:
             return None
+
+    @staticmethod
+    def _timeline_overlay_height() -> float:
+        """Device pixels the timeline covers at the bottom of the view when it is drawn over the imagery."""
+        OVERLAY_HEIGHT_MU = (
+            "{ State state = data(); "
+            "if (state.timeline eq nil) then 0.0 else state.timeline.viewBottomOverlayHeight(); }"
+        )
+        try:
+            return float(runtime.eval(OVERLAY_HEIGHT_MU, ["rvtypes", "commands"]))
+        except Exception:
+            return 0.0
 
     def _insert_text(self, text, dry_run=False) -> bool:
         """Insert text at the caret, unless it starts a line whose baseline is below the canvas bottom.

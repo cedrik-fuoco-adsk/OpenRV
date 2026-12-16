@@ -1130,6 +1130,13 @@ class: Timeline : Widget
         event.reject();
     }
 
+    method: viewBottomOverlayHeight (float;)
+    {
+        //  In the margin, the view margins already account for the timeline.
+        if (!_active || _settings.drawInMargin || _settings.drawAtTopOfView) return 0.0;
+        return (_y + _h) * devicePixelRatio();
+    }
+
     method: isUndiscoveredFrame(bool; int frameNum)
     {
         let metainfo = sourceMetaInfoAtFrame(frameNum);

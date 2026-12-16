@@ -439,6 +439,9 @@ class: Widget : MinorMode
 
     method: layout (void; Event event) { ; }
  
+    //  Device pixels this widget covers at the bottom of the view without reserving a margin.
+    method: viewBottomOverlayHeight (float;) { return 0.0; }
+
     method: render (void; Event event);
 
     method: init (void; 
